@@ -45,11 +45,16 @@ it("saves from the Roam toolbar after expanding and returning to the pane", asyn
 		await page.user.click(await page.screen.findByText("Open editor"));
 		await waitFor(() => assert.ok(events.includes("load")), { timeout: 20000 });
 		const frame = await page.screen.findByTitle("draw.io editor");
-		await page.user.click(await page.screen.findByText("Expand"));
-		const wide = await page.screen.findByText("Back to pane");
+		await page.user.click(await page.screen.findByRole("button", { name: "Expand" }));
+		const wide = await page.screen.findByRole("button", { name: "Back to pane" });
 		assert.ok(frame.closest("dialog")?.matches(":modal"));
+		// Let the modal and its wrapping toolbar finish layout before the next pointer press.
+		await document.fonts.ready;
+		await page.loaded();
 		await page.user.click(wide);
+		await page.screen.findByRole("button", { name: "Expand" });
 		assert.equal(await page.screen.findByTitle("draw.io editor"), frame);
+		assert.equal(frame.closest("dialog")?.matches(":modal"), false);
 		await page.user.click(await page.screen.findByText("Fit"));
 		await page.user.click(await page.screen.findByRole("button", { name: "Save" }));
 		await waitFor(() => assert.ok(page.screen.queryByText("Saved · v2"), events.join(",") || "No connection"), {

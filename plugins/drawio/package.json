@@ -21,6 +21,11 @@
 		"assets/editor.png"
 	],
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ethanolivertroy/pi-roam-plugins.git",
+		"directory": "plugins/drawio"
+	},
 	"type": "module",
 	"exports": {
 		"./contract": "./contract.ts"

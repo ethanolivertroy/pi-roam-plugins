@@ -4,6 +4,7 @@
 	"private": true,
 	"description": "Community plugins for Pi Roam by Ethan Troy.",
 	"license": "MIT",
+	"repository": "github:ethanolivertroy/pi-roam-plugins",
 	"keywords": ["pi-roam-plugin"],
 	"type": "module",
 	"workspaces": ["plugins/*"],
