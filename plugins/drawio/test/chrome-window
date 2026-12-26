@@ -1,0 +1,11 @@
+#!/bin/bash
+# Run the live editor test in a normal browser with Pi's temporary profile and the browser sandbox.
+set -eu
+args=()
+for arg do case "$arg" in --headless|--headless=*|--no-sandbox|--no-zygote) ;; *) args+=("$arg");; esac; done
+if [[ -n "${DRAWIO_CHROME:-}" ]]; then exec "$DRAWIO_CHROME" "${args[@]}"; fi
+for chrome in '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' google-chrome google-chrome-stable chromium chromium-browser; do
+    if command -v "$chrome" >/dev/null; then exec "$chrome" "${args[@]}"; fi
+done
+echo 'Set DRAWIO_CHROME to the Chrome or Chromium executable.' >&2
+exit 1
